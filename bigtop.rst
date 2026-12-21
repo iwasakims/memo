@@ -252,6 +252,30 @@ and adding ``kerberos`` to the list of stacks.::
       --stack kerberos,hdfs,yarn,mapreduce
 
 
+Installing old packages for CentOS 8
+------------------------------------
+
+Since docker images of CentOS does not work withoug modifying yumrepo confs after EoL,
+Rocky Linux images can be used as an alternative.
+Puppet manifests should be alighed with the version of the image.::
+
+  $ git clone https://github.com/apache/bigtop
+  $ cd bigtop
+  $ git checkout rel/3.3.0
+  $ cd provisioner/docker
+  
+  $ ./docker-hadoop.sh \
+      --create 1 \
+      --image bigtop/puppet:3.3.0-rockylinux-8 \
+      --docker-compose-yml docker-compose-cgroupv2.yml \
+      --memory 16g \
+      --repo http://repos.bigtop.apache.org/releases/3.0.1/centos/8/x86_64 \
+      --stack hdfs,yarn,mapreduce,spark
+  
+  $ ./docker-hadoop.sh --exec 1 /bin/bash
+  # dnf install sqoop
+
+
 Release process of Bigtop
 =========================
 
